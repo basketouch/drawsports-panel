@@ -103,7 +103,7 @@ export default async function DashboardPage({
 
       org = orgData
         ? { seats_limit: orgData.seats_limit, name: orgData.name ?? "Mi equipo", subscription_start: orgData.subscription_start, subscription_end: orgData.subscription_end }
-        : { seats_limit: 3, name: "Mi equipo", subscription_start: null, subscription_end: null };
+        : null;
 
       let membersData: { id: string; email: string; organization_role: string; consumes_seat?: boolean }[] = [];
       const membersResFull = await supabase
@@ -117,7 +117,7 @@ export default async function DashboardPage({
           .from("profiles")
           .select("id, email, organization_role")
           .eq("organization_id", profile.organization_id);
-        if (!fallback.error) membersData = fallback.data ?? [];
+        if (!fallback.error) membersData = fallback.data ?? []; else org=null;
       }
       if (membersData.length > 0) {
         orgMembers = membersData.map((m) => ({
@@ -129,14 +129,17 @@ export default async function DashboardPage({
       }
 
       if (isOwner) {
-        const { data: invitesData } = await supabase
+        const { data: invitesData, error: inviteReadError } = await supabase
           .from("organization_invites")
           .select("id, email")
           .eq("organization_id", profile.organization_id)
-          .eq("status", "pending");
+          .eq("status", "pending")
+          .or("expires_at.is.null,expires_at.gt."+new Date().toISOString());
+        if(inviteReadError) org=null;
         orgInvites = (invitesData ?? []).map((i) => ({ id: i.id, email: i.email ?? "" }));
       }
     } catch (orgErr) {
+      org=null;
       console.error("[Dashboard] org fetch error:", orgErr);
     }
   }
@@ -300,6 +303,9 @@ export default async function DashboardPage({
         </div>
 
         {/* Equipo: owner gestiona; member solo ve (sin invites, sin remove) */}
+        {profile?.organization_id && !org && <p role="alert">
+          {safeLocale==="en" ? "We could not confirm your club’s licenses. Refresh before managing seats." : "No se pudieron comprobar las licencias del club. Actualiza la página antes de gestionar plazas."}
+        </p>}
         {org && profile?.organization_id ? (
           <ManageTeam
             orgId={profile.organization_id}
@@ -311,7 +317,7 @@ export default async function DashboardPage({
             locale={safeLocale}
             t={t}
           />
-        ) : !isMember && !hasActiveSubscription ? (
+        ) : !profile?.organization_id && !profileError && !isMember && !hasActiveSubscription ? (
           <div className="bg-drawsports-bg-card rounded-2xl border border-white/5 shadow-drawsports-card p-6 mb-8">
             <h3 className="text-drawsports-text-muted text-sm font-medium uppercase tracking-wider mb-2 flex items-center gap-2">
               <Users className="w-4 h-4" />
@@ -325,7 +331,7 @@ export default async function DashboardPage({
         ) : null}
 
         {/* Planes de compra - solo para usuarios sin suscripción activa (members no compran) */}
-        {!isMember && !hasActiveSubscription && (
+        {!profile?.organization_id && !profileError && !isMember && !hasActiveSubscription && (
           <div className="bg-drawsports-bg-card rounded-2xl border border-white/5 shadow-drawsports-card p-6 mb-8">
             <h3 className="text-drawsports-text-muted text-sm font-medium uppercase tracking-wider mb-4">
               {t["dashboard.choosePlan"]}

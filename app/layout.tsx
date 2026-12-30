@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DrawSports PRO - Panel de licencias",
-  description: "Gestiona tu licencia DrawSports PRO",
+  title: "DrawSports - Panel de licencias",
+  description: "Gestiona tu licencia DrawSports",
   icons: {
     icon: "/imagenes/logo.png",
     apple: "/imagenes/logo.png",

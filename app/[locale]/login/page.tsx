@@ -68,7 +68,7 @@ function LoginForm() {
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithOtp({
       email: targetEmail,
-      options: { shouldCreateUser: false },
+      options: { shouldCreateUser: false, emailRedirectTo: "https://panel.drawsports.app/"+locale+"/login" },
     });
     if (error) throw new Error(describeError(error.message));
   }
@@ -107,7 +107,10 @@ function LoginForm() {
       return;
     }
 
-    window.location.href = `/${locale}/dashboard`;
+    const invite = searchParams.get("invite") ?? "";
+    window.location.href = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(invite)
+      ? `/${locale}/invite?invite=${encodeURIComponent(invite)}`
+      : `/${locale}/dashboard`;
   }
 
   async function handleResend() {

@@ -10,12 +10,12 @@ import type { PublicLocale } from "@/lib/public-locale";
 
 const copy = {
   es: {
-    plans: "Planes PRO",
+    plans: "Precios",
     signIn: "Acceder",
     support: "Soporte",
   },
   en: {
-    plans: "PRO plans",
+    plans: "Pricing",
     signIn: "Sign in",
     support: "Support",
   },

@@ -44,20 +44,18 @@ export function ManageTeam({
     if (m.organization_role === "owner" && (m.consumes_seat ?? true)) return n + 1;
     return n;
   }, 0);
-  const slotsLeft = seatsLimit - membersCount;
+  const slotsLeft = Math.max(0,seatsLimit - membersCount - invitesList.length);
 
   async function handleRevokeInvite(inviteId: string) {
     setRevokingId(inviteId);
     setMessage(null);
     const supabase = createClient();
-    const { error } = await supabase
-      .from("organization_invites")
-      .delete()
-      .eq("id", inviteId)
-      .eq("organization_id", orgId);
+    const {data,error} = await supabase.functions.invoke("invite-org-member", {
+      body:{action:"cancel",invite_id:inviteId}
+    });
     setRevokingId(null);
-    if (error) {
-      setMessage({ type: "error", text: error.message });
+    if(error||!data?.success){
+      setMessage({type:"error",text:t["msg.unexpectedError"]});
       return;
     }
     setInvitesList((prev) => prev.filter((i) => i.id !== inviteId));
@@ -86,7 +84,7 @@ export function ManageTeam({
           "Content-Type": "application/json",
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ org_id: orgId, action: "toggle_owner_seat", consumes_seat: newValue }),
+        body: JSON.stringify({ org_id: orgId, action: "toggle_owner_seat", locale, consumes_seat: newValue }),
       });
       const result = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string };
       setTogglingSeat(false);
@@ -100,7 +98,7 @@ export function ManageTeam({
         });
         router.refresh();
       } else {
-        setMessage({ type: "error", text: result?.error || "Error" });
+        setMessage({ type: "error", text: result?.error==="full" ? (locale==="en" ? "All seats are in use or reserved." : "Todas las plazas están ocupadas o reservadas.") : result?.error==="inactive" ? (locale==="en" ? "Check your club subscription." : "Revisa la suscripción del club.") : t["msg.unexpectedError"] });
       }
     } catch {
       setTogglingSeat(false);
@@ -127,7 +125,7 @@ export function ManageTeam({
           "Content-Type": "application/json",
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ org_id: orgId, action: "remove_member", member_id: memberId }),
+        body: JSON.stringify({ org_id: orgId, action: "remove_member", locale, member_id: memberId }),
       });
       const result = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string };
       setRemovingId(null);
@@ -136,7 +134,7 @@ export function ManageTeam({
         setMessage({ type: "success", text: t["msg.memberRemoved"] });
         router.refresh();
       } else {
-        setMessage({ type: "error", text: result?.error || "Error" });
+        setMessage({ type: "error", text: result?.error==="full" ? (locale==="en" ? "All seats are in use or reserved." : "Todas las plazas están ocupadas o reservadas.") : result?.error==="inactive" ? (locale==="en" ? "Check your club subscription." : "Revisa la suscripción del club.") : t["msg.unexpectedError"] });
       }
     } catch {
       setRemovingId(null);
@@ -152,25 +150,32 @@ export function ManageTeam({
     setMessage(null);
 
     const supabase = createClient();
-    const { data, error } = await supabase.functions.invoke("invite-org-member", {
-      body: { org_id: orgId, email: trimmed },
-    });
-
-    setLoading(false);
-    setEmail("");
-
-    if (error) {
-      setMessage({ type: "error", text: error.message });
-      return;
-    }
-
-    const result = data as { success: boolean; error?: string; invited?: boolean };
-    if (result.success) {
-      const msg = result.invited ? t["dashboard.manageTeam.inviteSent"] : t["msg.memberAdded"];
-      setMessage({ type: "success", text: msg });
+    const en=locale==="en";
+    const errors:Record<string,string>={
+      full: en?"All seats are in use or reserved.":"Todas las plazas están ocupadas o reservadas.",
+      pending:en?"An invitation is already pending.":"Ya hay una invitación pendiente.",
+      inactive:en?"Check your club subscription.":"Revisa la suscripción del club.",
+      already_member:en?"This person already belongs to a team.":"Esta persona ya pertenece a un equipo.",
+      delivery:en?"The invitation could not be sent. Please try again.":"No se pudo enviar la invitación. Vuelve a intentarlo.",
+      review_pending:en?"Check pending invitations before trying again.":"Revisa las invitaciones pendientes antes de continuar.",
+      session:t["msg.sessionExpired"],
+      invalid:en?"Check the email address.":"Revisa el correo electrónico.",
+    };
+    try {
+      const {data,error}=await supabase.functions.invoke("invite-org-member", {
+        body: { org_id: orgId, email: trimmed, locale },
+      });
+      if(error||!data?.success){
+        const body = error?.context?.json ? await error.context.json().catch(()=>null) : data;
+        setMessage({type:"error",text:errors[body?.error] || t["msg.unexpectedError"]});
+        return;
+      }
+      setEmail("");
       window.location.reload();
-    } else {
-      setMessage({ type: "error", text: result.error || "Error" });
+    }catch{
+      setMessage({type:"error",text:t["msg.unexpectedError"]});
+    }finally{
+      setLoading(false);
     }
   }
 
@@ -186,7 +191,7 @@ export function ManageTeam({
             {t["dashboard.manageTeam.desc"]}
           </p>
           <p className="text-white text-sm mb-4">
-            {t["dashboard.manageTeam.seats"]}: {membersCount} / {seatsLimit}
+            {t["dashboard.manageTeam.seats"]}: {membersCount} / {seatsLimit} · {locale==="en"?"Reserved":"Reservadas"} {invitesList.length} · {locale==="en"?"Available":"Libres"} {slotsLeft}
           </p>
         </>
       )}
@@ -206,7 +211,7 @@ export function ManageTeam({
             disabled={loading}
             className="px-4 py-2 rounded-xl bg-drawsports-primary text-white font-bold hover:opacity-90 disabled:opacity-50 transition-opacity"
           >
-            {loading ? t["dashboard.manageTeam.adding"] : t["dashboard.manageTeam.add"]}
+            {loading ? t["dashboard.manageTeam.adding"] : (locale==="en"?"Send invitation":"Enviar invitación")}
           </button>
         </form>
       )}
@@ -240,7 +245,7 @@ export function ManageTeam({
                 <button
                   type="button"
                   onClick={handleToggleOwnerSeat}
-                  disabled={togglingSeat}
+                  disabled={togglingSeat || slotsLeft === 0}
                   className="p-1.5 rounded text-drawsports-primary hover:bg-drawsports-primary/20 transition-colors disabled:opacity-50 shrink-0"
                   aria-label={t["msg.occupySeatAria"]}
                 >
