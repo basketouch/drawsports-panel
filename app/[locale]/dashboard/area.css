@@ -1,0 +1,791 @@
+/* Basketouch suite — design tokens (CutSports reference) */
+.ds-area {
+  --bg: #0c0d10;
+  --bg-card: #14161c;
+  --bg-elevated: #1a1d26;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #b81e24;
+  --accent-hover: #d42830;
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 14px;
+  --radius-btn: 10px;
+  --font:
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-rounded:
+    ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", var(--font);
+  --container-wide: 1120px;
+  --accent-glow: rgba(184, 30, 36, 0.18);
+  --accent-glow-strong: rgba(184, 30, 36, 0.28);
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/account/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf)
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/account/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf)
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/account/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf)
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/account/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf)
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/account/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYMZg.ttf)
+    format("truetype");
+}
+
+:where(.ds-area) * {
+  box-sizing: border-box;
+}
+.ds-area {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 66% 420px at 72% 0, #35141955, transparent),
+    var(--bg);
+  font: 500 14px/1.5 var(--font);
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+:where(.ds-area) button,
+:where(.ds-area) a,
+:where(.ds-area) input {
+  font: inherit;
+  color: inherit;
+}
+:where(.ds-area) button,
+:where(.ds-area) a {
+  cursor: pointer;
+  background: none;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.18s;
+}
+:where(.ds-area) button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:where(.ds-area) button:hover,
+:where(.ds-area) a:hover {
+  color: white;
+  filter: brightness(1.2);
+}
+:where(.ds-area) :focus-visible {
+  outline: 2px solid #ec999c;
+  outline-offset: 3px;
+}
+:where(.ds-area) svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+:where(.ds-area) header {
+  border-bottom: 1px solid var(--border);
+  background: #0d0e11bf;
+}
+:where(.ds-area) .wrap {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+:where(.ds-area) .row,
+:where(.ds-area) nav,
+:where(.ds-area) .line,
+:where(.ds-area) .brand,
+:where(.ds-area) .split {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+:where(.ds-area) .split {
+  justify-content: space-between;
+}
+:where(.ds-area) header .wrap {
+  height: 80px;
+}
+:where(.ds-area) .brand {
+  font: 800 21px var(--font-rounded);
+  letter-spacing: -0.7px;
+  gap: 10px;
+}
+:where(.ds-area) .brand img {
+  width: 39px;
+  border-radius: 10px;
+}
+:where(.ds-area) nav {
+  gap: 30px;
+  height: 100%;
+}
+:where(.ds-area) nav button {
+  color: #adaeb7;
+  height: 100%;
+  position: relative;
+  font-weight: 600;
+}
+:where(.ds-area) nav .on {
+  color: white;
+}
+:where(.ds-area) nav .on:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #d42830;
+  border-radius: 2px;
+}
+:where(.ds-area) small,
+:where(.ds-area) .muted,
+:where(.ds-area) p,
+:where(.ds-area) footer,
+:where(.ds-area) article span {
+  color: #aaadb8;
+}
+:where(.ds-area) small {
+  font-size: 12px;
+}
+:where(.ds-area) p {
+  margin: 6px 0 0;
+  font-weight: 400;
+  line-height: 1.62;
+}
+:where(.ds-area) .seg {
+  display: flex;
+  border: 1px solid #ffffff1a;
+  border-radius: 30px;
+  padding: 3px;
+  background: #15161b;
+  gap: 1px;
+}
+:where(.ds-area) .seg button {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b1b1ba;
+  border-radius: 30px;
+}
+:where(.ds-area) .seg .on {
+  background: #522126;
+  color: #fff;
+}
+:where(.ds-area) .avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 700;
+  background: #292c35;
+  font-size: 13px;
+  color: #eceef4;
+}
+:where(.ds-area) .red {
+  background: #501f25;
+  color: #ffced0;
+}
+:where(.ds-area) .top {
+  margin: 42px 0 26px;
+}
+:where(.ds-area) .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #b6b7c1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+:where(.ds-area) .eyebrow:before {
+  content: "";
+  height: 2px;
+  width: 19px;
+  background: #ef3943;
+}
+:where(.ds-area) h1,
+:where(.ds-area) h2,
+:where(.ds-area) h3 {
+  margin: 0;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+:where(.ds-area) h1 {
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 800;
+  margin: 7px 0;
+}
+:where(.ds-area) h2 {
+  font-size: 22px;
+  letter-spacing: -0.65px;
+}
+:where(.ds-area) h3 {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+:where(.ds-area) strong {
+  font-weight: 650;
+}
+:where(.ds-area) .btn,
+:where(.ds-area) .primary {
+  font-weight: 650;
+  padding: 11px 17px;
+  border-radius: 10px;
+  border: 1px solid #ffffff21;
+  min-height: 44px;
+  background: #ffffff03;
+}
+:where(.ds-area) .primary {
+  background: var(--accent);
+  border-color: #e0434750;
+  color: white;
+}
+:where(.ds-area) .box,
+:where(.ds-area) article,
+:where(.ds-area) dialog {
+  border: 1px solid #ffffff17;
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+}
+:where(.ds-area) .summary {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+:where(.ds-area) .pad,
+:where(.ds-area) article {
+  padding: 26px 28px;
+}
+:where(.ds-area) .court {
+  background: linear-gradient(110deg, #16171c 20%, #25161b 76%, #421920);
+  position: relative;
+  isolation: isolate;
+}
+:where(.ds-area) .court:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 280'%3E%3Cg fill='none' stroke='%23fa5757' stroke-width='2'%3E%3Cpath d='M320 12H242A145 145 0 0 0 242 268H320 M320 92H192V188H320 M320 140H286 M290 119A25 25 0 0 0 290 161'/%3E%3Ccircle cx='192' cy='140' r='36'/%3E%3C/g%3E%3C/svg%3E")
+    right center/auto 145% no-repeat;
+  opacity: 0.19;
+  z-index: -1;
+  pointer-events: none;
+}
+:where(.ds-area) .tag {
+  border-radius: 22px;
+  color: #75dfb1;
+  background: #13332b;
+  border: 1px solid #3277596b;
+  font-size: 12px;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+:where(.ds-area) .tag:before,
+:where(.ds-area) .dot {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+:where(.ds-area) .amber {
+  color: #f3be6a;
+  background: #34291a;
+  border-color: #eeb75026;
+}
+:where(.ds-area) .court h2 {
+  margin: 15px 0 5px;
+  font-size: 26px;
+}
+:where(.ds-area) .text {
+  color: #ebeaf0;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+}
+:where(.ds-area) .text svg {
+  width: 16px;
+}
+:where(.ds-area) .bar {
+  display: flex;
+  gap: 6px;
+  margin: 19px 0 16px;
+}
+:where(.ds-area) .bar div {
+  height: 9px;
+  border-radius: 4px;
+  flex: 1;
+  background: #343640;
+}
+:where(.ds-area) .bar .used {
+  background: #dc373c;
+}
+:where(.ds-area) .bar .reserved {
+  background: #eeb55e;
+}
+:where(.ds-area) .labels {
+  display: flex;
+  gap: 18px;
+  color: #c2c3ca;
+  font-size: 13px;
+}
+:where(.ds-area) .dot {
+  margin-right: 7px;
+}
+:where(.ds-area) .labels b {
+  color: #fff;
+}
+:where(.ds-area) .team .head {
+  padding: 22px 26px 18px;
+}
+:where(.ds-area) .member {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 42px;
+  align-items: center;
+  padding: 15px 26px;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+}
+:where(.ds-area) .member .row {
+  gap: 12px;
+  min-width: 0;
+}
+:where(.ds-area) .person {
+  min-width: 0;
+}
+:where(.ds-area) .person > * {
+  display: block;
+  overflow-wrap: anywhere;
+}
+:where(.ds-area) .member.caption {
+  color: #999ead;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 10px;
+  background: #111218;
+  padding-block: 10px;
+}
+:where(.ds-area) .icon {
+  width: 38px;
+  height: 38px;
+  color: #b6b7c1;
+  border-radius: 10px;
+}
+:where(.ds-area) .icon:hover {
+  background: #ffffff0b;
+}
+:where(.ds-area) .role {
+  font-size: 13px;
+  color: #cacbd2;
+}
+:where(.ds-area) footer {
+  margin-top: 26px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+:where(.ds-area) .hero {
+  padding: 34px;
+}
+:where(.ds-area) .hero h2 {
+  font-size: 30px;
+  margin: 16px 0 8px;
+}
+:where(.ds-area) .hero p {
+  max-width: 470px;
+  color: #d4cdd3;
+}
+:where(.ds-area) .hero .line {
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+:where(.ds-area) .lessons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+:where(.ds-area) .lesson {
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 0;
+  justify-content: flex-start;
+}
+:where(.ds-area) .thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #080808;
+}
+:where(.ds-area) .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+:where(.ds-area) .thumb i {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #000a;
+  border: 1px solid #fffa;
+  display: grid;
+  place-items: center;
+}
+:where(.ds-area) .thumb svg {
+  fill: white;
+}
+:where(.ds-area) .lesson:hover i {
+  background: var(--accent);
+}
+:where(.ds-area) .lesson div:last-child {
+  padding: 16px 18px 20px;
+}
+:where(.ds-area) .lesson h3 {
+  margin-top: 6px;
+}
+:where(.ds-area) .section {
+  margin-top: 32px;
+}
+:where(.ds-area) .detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+:where(.ds-area) .detail:last-child {
+  border: 0;
+}
+:where(.ds-area) .detail span {
+  color: #b6b7c1;
+}
+:where(.ds-area) .detail strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+:where(.ds-area) dialog {
+  color: white;
+  width: min(450px, 94%);
+  padding: 26px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px #000a;
+}
+:where(.ds-area) dialog::backdrop {
+  background: #030408c9;
+  backdrop-filter: blur(5px);
+}
+:where(.ds-area) dialog .btn,
+:where(.ds-area) dialog .primary {
+  margin-top: 13px;
+  width: 100%;
+}
+:where(.ds-area) dialog label {
+  margin-top: 18px;
+  display: block;
+}
+:where(.ds-area) input {
+  width: 100%;
+  margin: 7px 0 9px;
+  padding: 12px;
+  border: 1px solid #ffffff26;
+  background: #0c0d10;
+  border-radius: 8px;
+}
+:where(.ds-area) dialog.player {
+  width: min(940px, 96%);
+}
+:where(.ds-area) video {
+  max-height: 68vh;
+  width: 100%;
+  margin-top: 16px;
+  background: black;
+}
+:where(.ds-area) .qr {
+  display: block;
+  margin: 20px auto;
+  width: 190px;
+  border: 9px solid white;
+  border-radius: 12px;
+}
+:where(.ds-area) .notice {
+  padding: 14px 18px;
+  background: #22312c;
+  color: #b3fad8;
+  margin-bottom: 16px;
+  border-radius: 12px;
+}
+:where(.ds-area) .sp {
+  margin-top: 20px;
+}
+:where(.ds-area) .help {
+  font-size: 13px;
+  margin: 14px 0;
+}
+:where(.ds-area) .compact {
+  gap: 8px;
+}
+:where(.ds-area) .copy {
+  overflow-wrap: anywhere;
+}
+:where(.ds-area) .warn {
+  color: #ff9797;
+}
+
+@media (max-width: 850px) {
+  :where(.ds-area) header .wrap {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 15px;
+    gap: 10px;
+  }
+  :where(.ds-area) nav {
+    order: 3;
+    width: 100%;
+    height: 46px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  :where(.ds-area) nav button {
+    font-size: 13px;
+  }
+  :where(.ds-area) .summary {
+    grid-template-columns: 1fr;
+  }
+  :where(.ds-area) .top {
+    margin: 28px 0 18px;
+  }
+  :where(.ds-area) .lessons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  :where(.ds-area) .labels {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  :where(.ds-area) .pad,
+  :where(.ds-area) article,
+  :where(.ds-area) .hero {
+    padding: 20px;
+  }
+  :where(.ds-area) .member {
+    grid-template-columns: 1.6fr 1fr 0.8fr 32px;
+    padding: 14px;
+  }
+  :where(.ds-area) .team .head {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  :where(.ds-area) .brand {
+    font-size: 18px;
+  }
+  :where(.ds-area) .brand img {
+    width: 33px;
+  }
+  :where(.ds-area) .top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  :where(.ds-area) .top .primary {
+    width: 100%;
+  }
+  :where(.ds-area) .top h1 {
+    font-size: 33px;
+  }
+  :where(.ds-area) .lessons {
+    grid-template-columns: 1fr;
+  }
+  :where(.ds-area) .member {
+    grid-template-columns: minmax(0, 1fr) 34px;
+    gap: 7px;
+  }
+  :where(.ds-area) .member.caption {
+    display: none;
+  }
+  :where(.ds-area) .member .role {
+    grid-area: 2/1;
+    margin-left: 51px;
+    font-size: 11px;
+  }
+  :where(.ds-area) .member .status {
+    grid-area: 3/1;
+    margin-left: 51px;
+  }
+  :where(.ds-area) .member .icon {
+    grid-area: 1/2;
+  }
+  :where(.ds-area) .member .tag {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+  :where(.ds-area) .summary {
+    gap: 12px;
+  }
+  :where(.ds-area) .labels {
+    font-size: 12px;
+    gap: 10px;
+  }
+  :where(.ds-area) .detail {
+    font-size: 13px;
+  }
+  :where(.ds-area) .hero .line {
+    gap: 9px;
+  }
+  :where(.ds-area) .hero .line button {
+    width: 100%;
+  }
+  :where(.ds-area) h2 {
+    font-size: 20px;
+  }
+  :where(.ds-area) .hero h2 {
+    font-size: 25px;
+  }
+  :where(.ds-area) .line {
+    gap: 9px;
+  }
+  :where(.ds-area) .section {
+    flex-wrap: wrap;
+  }
+  :where(.ds-area) .seg button {
+    padding: 5px 9px;
+  }
+  :where(.ds-area) header .row {
+    gap: 9px;
+  }
+  :where(.ds-area) .avatar {
+    width: 36px;
+    height: 36px;
+  }
+  :where(.ds-area) .wrap {
+    width: 92%;
+  }
+  :where(.ds-area) .top p {
+    font-size: 13px;
+  }
+  :where(.ds-area) .team .head .text {
+    max-width: 110px;
+  }
+  :where(.ds-area) .court h2 {
+    font-size: 24px;
+  }
+  :where(.ds-area) .court:after {
+    opacity: 0.12;
+  }
+}
+
+@media (max-width: 620px) {
+  .ds-area {
+    padding-bottom: 128px;
+  }
+  :where(.ds-area) nav button {
+    font-size: clamp(10px, 3.2vw, 13px);
+  }
+  :where(.ds-area) .hero p {
+    overflow-wrap: anywhere;
+  }
+  :where(.ds-area) .top h1 {
+    overflow-wrap: anywhere;
+  }
+  :where(.ds-area) .top > div {
+    max-width: 100%;
+  }
+  :where(.ds-area) .detail {
+    flex-wrap: wrap;
+  }
+  :where(.ds-area) .detail strong {
+    max-width: 100%;
+  }
+}
+
+.ds-area {
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+}
+:where(.ds-area) dialog {
+  margin: auto;
+}
+.ds-area button {
+  text-align: inherit;
+}
+.ds-area nav {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.ds-area .line {
+  flex-wrap: wrap;
+}
+.ds-area .tag {
+  white-space: normal;
+}
+.ds-area .hero {
+  padding: 32px;
+}
+.ds-area .primary,
+.ds-area .btn {
+  justify-content: center;
+}
+.ds-area .court:after {
+  pointer-events: none;
+}
+.ds-area nav button {
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .ds-area .hero {
+    padding: 20px;
+  }
+  .ds-area nav {
+    gap: 14px;
+  }
+  .ds-area nav button {
+    font-size: 12px;
+  }
+}
