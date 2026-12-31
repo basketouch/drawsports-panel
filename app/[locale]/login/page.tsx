@@ -4,6 +4,7 @@ import { Suspense, useState, useEffect, useRef } from "react";
 import { createClient } from "@/supabase/client";
 import { useParams, useSearchParams } from "next/navigation";
 import { translations, type Locale } from "@/lib/translations";
+import { PanelCheck } from "@/components/PanelCheck";
 import { PublicPageShell } from "@/components/PublicPageShell";
 
 /**
@@ -33,6 +34,8 @@ function LoginForm() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const [token, setToken] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const codeInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -65,16 +68,28 @@ function LoginForm() {
   }
 
   async function sendCode(targetEmail: string) {
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOtp({
-      email: targetEmail,
-      options: { shouldCreateUser: false, emailRedirectTo: "https://panel.drawsports.app/"+locale+"/login" },
-    });
-    if (error) throw new Error(describeError(error.message));
+    const unavailable = locale === "en"
+      ? "Could not request the code. Please try again."
+      : "No se pudo solicitar el código. Vuelve a intentarlo.";
+    try {
+      const response = await fetch("/api/login-code", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: targetEmail, token, locale }),
+        signal: AbortSignal.timeout(22000),
+      }).catch(() => null);
+      if (response?.status === 429) throw new Error(t["login.error.tooMany"]);
+      if (response?.status === 403) throw new Error(locale === "en"
+        ? "Please repeat the Cloudflare check." : "Repite la verificación de Cloudflare.");
+      if (response?.status !== 204) throw new Error(unavailable);
+    } finally {
+      setToken("");
+      setAttempt(n => n + 1);
+    }
   }
 
   async function handleEmailSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!token || loading) return;
     setError(null);
     setSuccessMessage(null);
     setLoading(true);
@@ -114,7 +129,7 @@ function LoginForm() {
   }
 
   async function handleResend() {
-    if (secondsLeft > 0 || loading) return;
+    if (!token || secondsLeft > 0 || loading) return;
     setError(null);
     setLoading(true);
     try {
@@ -160,6 +175,7 @@ function LoginForm() {
                 <input
                   id="email"
                   type="email"
+                  disabled={loading}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -169,7 +185,8 @@ function LoginForm() {
                 />
               </div>
               {error && <p className="text-drawsports-primary text-sm font-medium">{error}</p>}
-              <button type="submit" disabled={loading} className={buttonClass}>
+              <PanelCheck key={attempt} english={locale === "en"} onToken={setToken} />
+              <button type="submit" disabled={loading || !token} className={buttonClass}>
                 {loading ? t["login.sending"] : t["login.sendCode"]}
               </button>
             </form>
@@ -208,10 +225,14 @@ function LoginForm() {
               >
                 {loading ? t["login.submitting"] : t["login.submit"]}
               </button>
+              {secondsLeft === 0 && <PanelCheck key={attempt} english={locale === "en"} onToken={setToken} />}
               <div className="flex items-center justify-between text-sm">
                 <button
                   type="button"
+                  disabled={loading}
                   onClick={() => {
+                    setToken("");
+                    setSuccessMessage(null);
                     setStep("email");
                     setCode("");
                     setError(null);
@@ -223,7 +244,7 @@ function LoginForm() {
                 <button
                   type="button"
                   onClick={handleResend}
-                  disabled={secondsLeft > 0 || loading}
+                  disabled={!token || secondsLeft > 0 || loading}
                   className="text-drawsports-primary hover:underline disabled:text-drawsports-text-muted disabled:no-underline disabled:cursor-not-allowed"
                 >
                   {secondsLeft > 0
